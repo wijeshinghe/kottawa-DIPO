@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finished Goods Dispatch Information - Kottawa Dipo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef4f8, #dfeaf1);
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 28px 14px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+    .header {
+      padding: 24px 22px;
+      text-align: center;
+      background: #102a43;
+      color: #fff;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+    .header p {
+      margin: 8px 0 0;
+      color: #d9e2ec;
+      font-size: 14px;
+    }
+    form {
+      padding: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334e68;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid #bcccdc;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+      transition: 0.2s ease;
+    }
+    input:focus, select:focus {
+      border-color: #486581;
+      box-shadow: 0 0 0 3px rgba(72, 101, 129, 0.12);
+    }
+    input[readonly] {
+      background: #f0f4f8;
+      font-weight: 700;
+      color: #243b53;
+    }
+    .time-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .hint {
+      color: #627d98;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    #otherDriverWrap {
+      display: none;
+      margin-top: 10px;
+    }
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .whatsapp {
+      flex: 1;
+      min-width: 220px;
+      background: #1faa59;
+      color: white;
+    }
+    .whatsapp:hover { transform: translateY(-1px); filter: brightness(0.95); }
+    .clear {
+      background: #e9eff5;
+      color: #334e68;
+    }
+    .footer {
+      text-align: center;
+      color: #829ab1;
+      font-size: 12px;
+      padding: 0 20px 20px;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      form { padding: 18px; }
+      .time-group { grid-template-columns: 1fr 1fr 0.9fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <h1>FINISHED GOODS DISPATCH INFORMATION – KOTTAWA DIPO</h1>
+        <p>Dispatch Information Form</p>
+      </div>
+
+      <form id="dispatchForm">
+        <div class="grid">
+          <div class="field">
+            <label for="date">DATE</label>
+            <input id="date" type="text" readonly />
+            <div class="hint">Automatically updates to today's date.</div>
+          </div>
+
+          <div class="field">
+            <label for="truckNumber">TRUCK NUMBER</label>
+            <input id="truckNumber" type="text" placeholder="Enter truck number" required />
+          </div>
+
+          <div class="field">
+            <label for="driverSelect">DRIVER NAME</label>
+            <select id="driverSelect" required>
+              <option value="SHELTON" selected>SHELTON</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+            <div id="otherDriverWrap">
+              <input id="otherDriver" type="text" placeholder="Type driver name" />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>FREEZER TRUCK LOADING START TIME</label>
+            <div class="time-group">
+              <select id="startHour" required></select>
+              <select id="startMinute" required></select>
+              <select id="startPeriod" required>
+                <option value="AM">A.M.</option>
+                <option value="PM">P.M.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>LOADING FINISHED TIME</label>
+            <div class="time-group">
+              <select id="finishHour" required></select>
+              <select id="finishMinute" required></select>
+              <select id="finishPeriod" required>
+                <option value="AM">A.M.</option>
+                <option value="PM">P.M.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>FREEZER TRUCK OUT TIME (HEAD OFFICE - BOOK SIGN TIME)</label>
+            <div class="time-group">
+              <select id="outHour" required></select>
+              <select id="outMinute" required></select>
+              <select id="outPeriod" required>
+                <option value="AM">A.M.</option>
+                <option value="PM">P.M.</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="whatsapp">Send Details to WhatsApp</button>
+          <button type="button" class="clear" id="clearBtn">Clear Form</button>
+        </div>
+      </form>
+
+      <div class="footer">
+        WhatsApp destination: 076 265 0191
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dateInput = document.getElementById('date');
+    const driverSelect = document.getElementById('driverSelect');
+    const otherDriverWrap = document.getElementById('otherDriverWrap');
+    const otherDriver = document.getElementById('otherDriver');
+    const form = document.getElementById('dispatchForm');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function setToday() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      dateInput.value = `${dd}/${mm}/${yyyy}`;
+    }
+
+    function fillTimeSelects(prefix) {
+      const hour = document.getElementById(prefix + 'Hour');
+      const minute = document.getElementById(prefix + 'Minute');
+
+      hour.innerHTML = '<option value="">Hour</option>';
+      minute.innerHTML = '<option value="">Minute</option>';
+
+      for (let h = 1; h <= 12; h++) {
+        const option = document.createElement('option');
+        option.value = String(h).padStart(2, '0');
+        option.textContent = String(h).padStart(2, '0');
+        hour.appendChild(option);
+      }
+
+      for (let m = 0; m < 60; m++) {
+        const option = document.createElement('option');
+        option.value = String(m).padStart(2, '0');
+        option.textContent = String(m).padStart(2, '0');
+        minute.appendChild(option);
+      }
+    }
+
+    ['start', 'finish', 'out'].forEach(fillTimeSelects);
+
+    driverSelect.addEventListener('change', () => {
+      const isOther = driverSelect.value === 'OTHER';
+      otherDriverWrap.style.display = isOther ? 'block' : 'none';
+      otherDriver.required = isOther;
+      if (!isOther) otherDriver.value = '';
+    });
+
+    function getTime(prefix) {
+      const h = document.getElementById(prefix + 'Hour').value;
+      const m = document.getElementById(prefix + 'Minute').value;
+      const p = document.getElementById(prefix + 'Period').value;
+      return `${h}:${m} ${p === 'AM' ? 'A.M.' : 'P.M.'}`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const driverName = driverSelect.value === 'OTHER'
+        ? otherDriver.value.trim()
+        : 'SHELTON';
+
+      if (!driverName) {
+        alert('Please enter the driver name.');
+        otherDriver.focus();
+        return;
+      }
+
+      const message =
+`FINISHED GOODS DISPATCH INFORMATION – KOTTAWA DIPO
+
+DATE: ${dateInput.value}
+TRUCK NUMBER: ${document.getElementById('truckNumber').value.trim()}
+DRIVER NAME: ${driverName}
+FREEZER TRUCK: ${document.getElementById('freezerTruck').value.trim()}
+FREEZER TRUCK LOADING START TIME: ${getTime('start')}
+LOADING FINISHED TIME: ${getTime('finish')}
+FREEZER TRUCK OUT TIME (HEAD OFFICE - BOOK SIGN TIME): ${getTime('out')}`;
+
+      const phone = '94762650191';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      form.reset();
+      driverSelect.value = 'SHELTON';
+      otherDriverWrap.style.display = 'none';
+      otherDriver.required = false;
+      otherDriver.value = '';
+      setToday();
+    });
+
+    setToday();
+  </script>
+</body>
+</html>
