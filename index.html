@@ -295,14 +295,13 @@
 DATE: ${dateInput.value}
 TRUCK NUMBER: ${document.getElementById('truckNumber').value.trim()}
 DRIVER NAME: ${driverName}
-FREEZER TRUCK: ${document.getElementById('freezerTruck').value.trim()}
 FREEZER TRUCK LOADING START TIME: ${getTime('start')}
 LOADING FINISHED TIME: ${getTime('finish')}
 FREEZER TRUCK OUT TIME (HEAD OFFICE - BOOK SIGN TIME): ${getTime('out')}`;
 
       const phone = '94762650191';
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      window.location.href = url;
     });
 
     clearBtn.addEventListener('click', () => {
